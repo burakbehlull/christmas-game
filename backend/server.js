@@ -72,6 +72,7 @@ const clean = (s, max) => String(s ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s
 const ALLOWED_ORIGINS = [
   'https://chocolate-town.vercel.app',
   'https://christmas-game-snowball.vercel.app',
+  'https://christmas-game-git-main-iambuvaks-projects.vercel.app',
   //'http://localhost:8000', // Local test için
   //'http://localhost:3000'  // Local test için
 ];
