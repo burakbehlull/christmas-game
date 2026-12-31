@@ -2236,7 +2236,9 @@ document.addEventListener('pointerlockerror', () => { noLock = true; renderer.do
 async function loadSeason() {
   $('#seasonName').textContent = SEASON + ' · en çok dondurma';
   try {
-    const top = await (await fetch('/api/leaderboard')).json();
+    // Backend'den leaderboard çek (Render.com)
+    const BACKEND_URL = 'https://christmas-game-43mv.onrender.com';
+    const top = await (await fetch(`${BACKEND_URL}/api/leaderboard`)).json();
     $('#seasonList').innerHTML = top.length ? top.map((p) => `<li><span>${esc(p.name)}</span><b>${p.kills} ❄️</b><small>${p.hits} 🎯</small></li>`).join('')
       : '<li><span>Henüz kimse yok, ilk sen ol!</span></li>';
   } catch { $('#seasonList').innerHTML = '<li><span>Sıralama yüklenemedi</span></li>'; }

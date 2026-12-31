@@ -67,19 +67,43 @@ const clean = (s, max) => String(s ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s
 // ================= http =================
 // Backend sadece API ve WebSocket sunuyor
 // Frontend Vercel'de deploy edilecek
+
+// CORS: Sadece belirtilen frontend URL'lerinden isteklere izin ver
+const ALLOWED_ORIGINS = [
+  'https://chocolate-town.vercel.app',
+  'https://christmas-game-snowball.vercel.app',
+  //'http://localhost:8000', // Local test için
+  //'http://localhost:3000'  // Local test için
+];
+
 const server = http.createServer(async (req, res) => {
   const url = req.url.split('?')[0];
+  const origin = req.headers.origin;
+  
+  // CORS kontrolü: Sadece izin verilen origin'lere erişim ver
+  const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+  
   const head = { 
     'x-content-type-options': 'nosniff', 
     'referrer-policy': 'no-referrer',
-    'access-control-allow-origin': '*',
+    'access-control-allow-origin': allowedOrigin,
     'access-control-allow-methods': 'GET, POST, OPTIONS',
-    'access-control-allow-headers': 'Content-Type'
+    'access-control-allow-headers': 'Content-Type, Authorization',
+    'access-control-allow-credentials': 'true',
+    'x-frame-options': 'DENY',
+    'x-xss-protection': '1; mode=block',
+    'strict-transport-security': 'max-age=31536000; includeSubDomains'
   };
+  
+  // OPTIONS preflight request (CORS)
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, head).end();
+    return;
+  }
   
   // Health check endpoint
   if (url === '/health') { 
-    res.writeHead(200, { 'content-type': 'text/plain' }).end('ok'); 
+    res.writeHead(200, { 'content-type': 'text/plain', ...head }).end('ok'); 
     return; 
   }
   
@@ -92,12 +116,13 @@ const server = http.createServer(async (req, res) => {
   
   // Root endpoint - info
   if (url === '/' || url === '/index.html') {
-    res.writeHead(200, { 'content-type': 'application/json' })
+    res.writeHead(200, { 'content-type': 'application/json', ...head })
       .end(JSON.stringify({
         name: 'Çikolata Kasabası Backend',
         version: '1.0.0',
         status: 'running',
         websocket: 'wss://' + req.headers.host,
+        allowedOrigins: ALLOWED_ORIGINS,
         endpoints: {
           health: '/health',
           leaderboard: '/api/leaderboard',
@@ -108,12 +133,24 @@ const server = http.createServer(async (req, res) => {
   }
   
   // 404 for everything else
-  res.writeHead(404, { 'content-type': 'application/json' })
+  res.writeHead(404, { 'content-type': 'application/json', ...head })
     .end(JSON.stringify({ error: 'Not Found', message: 'Backend API only. Frontend is on Vercel.' }));
 });
 
 // ================= rooms =================
-const wss = new WebSocketServer({ server, maxPayload: 1024 });
+const wss = new WebSocketServer({ 
+  server, 
+  maxPayload: 1024,
+  verifyClient: (info) => {
+    // WebSocket CORS kontrolü: Sadece izin verilen origin'lerden bağlantı kabul et
+    const origin = info.origin || info.req.headers.origin;
+    if (ALLOWED_ORIGINS.includes(origin)) {
+      return true;
+    }
+    console.log('❌ WebSocket bağlantısı reddedildi:', origin);
+    return false;
+  }
+});
 const rooms = new Map(); // code -> room
 const online = new Map(); // profile key -> player (one session per profile)
 const fails = new Map(); // profile key -> {n, until}: wrong-PIN lockout
