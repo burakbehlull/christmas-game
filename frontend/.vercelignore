@@ -1,0 +1,5 @@
+# Vercel'e yüklenmeyecek dosyalar
+README.md
+.gitignore
+config.example.js
+*.md

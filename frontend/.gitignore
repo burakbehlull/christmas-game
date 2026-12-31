@@ -1,0 +1,5 @@
+# Local config (eğer config.js kullanırsanız)
+config.js
+
+# Vercel
+.vercel

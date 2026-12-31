@@ -1,0 +1,13 @@
+{
+  "name": "cikolata-kasabasi-frontend",
+  "version": "1.0.0",
+  "description": "Çikolata Kasabası - Frontend (Static Site)",
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "preview": "python -m http.server 8000"
+  },
+  "keywords": ["game", "frontend", "three.js"],
+  "author": "",
+  "license": "ISC"
+}

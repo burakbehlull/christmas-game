@@ -1,0 +1,21 @@
+# Node modules (her klasörde)
+node_modules/
+
+# Environment variables
+.env
+
+# IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Deployment
+.vercel
+
+# Logs
+*.log
+npm-debug.log*
+
+# Database (backend/data/ içinde)
+backend/data/*.db-shm
+backend/data/*.db-wal
