@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: cikolata-kasabasi-backend
+    runtime: node
+    region: frankfurt # Türkiye'ye en yakın: frankfurt veya oregon
+    plan: free # free, starter, standard
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_PATH
+        value: /opt/render/project/data/kasaba.db
+      
+      # Oyun ayarları (opsiyonel)
+      - key: SLEIGH_FIRST_MS
+        value: 15000
+      - key: DAY_MS
+        value: 1200000
+      - key: POWER_EVERY_MS
+        value: 45000
+
+    # Persistent disk for SQLite database
+    disk:
+      name: kasaba-data
+      mountPath: /opt/render/project/data
+      sizeGB: 1
