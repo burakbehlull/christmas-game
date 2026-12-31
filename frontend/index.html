@@ -370,27 +370,6 @@
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
-function announceToScreenReader(message, priority = 'polite') {
-  const liveRegion = priority === 'assertive' ? $('#ariaAlert') : $('#ariaLive');
-  if (!liveRegion) return;
-  liveRegion.textContent = message;
-  setTimeout(() => { liveRegion.textContent = ''; }, 1000);
-}
-
-function updateAriaLabels() {
-  const temp = $('#temp');
-  if (temp) {
-    const warmth = parseInt(temp.textContent) || 100;
-    temp.setAttribute('aria-label', `Vücut ısınız ${warmth} derece`);
-  }
-  const slots = $('#slots');
-  if (slots) {
-    const ammo = slots.querySelectorAll('.on').length;
-    slots.setAttribute('aria-label', `${ammo} kartopu mevcut`);
-  }
-}
-// =============================================================
-
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -2244,16 +2223,15 @@ COLORS.forEach((c, i) => {
   const b = document.createElement('button'); 
   b.style.background = hex(c); 
   if (!i) b.className = 'sel';
-  b.setAttribute('role', 'radio'); // Erişilebilirlik
-  b.setAttribute('aria-checked', !i ? 'true' : 'false'); // Erişilebilirlik
-  b.setAttribute('aria-label', `Renk ${i + 1}: ${['Kırmızı', 'Yeşil', 'Turuncu', 'Mor', 'Mavi', 'Koyu Yeşil', 'Pembe', 'Sarı'][i]}`); // Erişilebilirlik
+  b.setAttribute('role', 'radio');
+  b.setAttribute('aria-checked', !i ? 'true' : 'false');
+  b.setAttribute('aria-label', `Renk ${i + 1}: ${['Kırmızı', 'Yeşil', 'Turuncu', 'Mor', 'Mavi', 'Koyu Yeşil', 'Pembe', 'Sarı'][i]}`);
   b.onclick = () => { 
     myColorIdx = i; 
     document.querySelectorAll('#colors button').forEach((x) => {
       x.classList.toggle('sel', x === b);
-      x.setAttribute('aria-checked', x === b ? 'true' : 'false'); // Erişilebilirlik
+      x.setAttribute('aria-checked', x === b ? 'true' : 'false');
     });
-    announceToScreenReader(`${b.getAttribute('aria-label')} seçildi`); // Erişilebilirlik
   };
   $('#colors').append(b);
 });
@@ -2261,12 +2239,9 @@ document.querySelectorAll('.modes button').forEach((b) => (b.onclick = () => {
   mode = b.dataset.mode;
   document.querySelectorAll('.modes button').forEach((x) => {
     x.classList.toggle('sel', x === b);
-    x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); // Erişilebilirlik
+    x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
   });
-  $('#colors').style.visibility = TEAM_MODES.includes(mode) ? 'hidden' : 'visible'; // team colors are fixed
-  // Erişilebilirlik: Mod seçimini bildir
-  const modeName = b.textContent.split('\n')[0].trim();
-  announceToScreenReader(`${modeName} seçildi`);
+  $('#colors').style.visibility = TEAM_MODES.includes(mode) ? 'hidden' : 'visible';
 }));
 for (let i = 0; i < 6; i++) $('#slots').append(document.createElement('span'));
 const stored = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
@@ -2389,7 +2364,6 @@ addEventListener('keydown', (e) => {
     if (help) {
       const isVisible = help.style.display !== 'none';
       help.style.display = isVisible ? 'none' : 'block';
-      announceToScreenReader(isVisible ? 'Klavye yardımı gizlendi' : 'Klavye yardımı gösteriliyor');
     }
     return;
   }
