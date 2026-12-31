@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { WebSocketServer } from 'ws';
 import { WORLD_R, COLORS, DRINK_SPOTS, SHOP, CANDY, BUILD, BUILD_DIST, POWERS, CHAT_MAX, CHAT_CD, EMOTE_CD, QUICK, EMOTES, censor, DAY_PARTS, STORM_MS, dayPhase, isNight, blocked, sleighPos,
-  WEAR, emoteOk, MODES, TEAM_MODES, MATCH_MODES, ringR, BASES, BASE_R, SACK_SLOW, STAR, FORT_PREP_R, FORT_WALLS, GIANT, SNOW_BASES, groundH, liftAt, BOARD } from './public/shared.js';
+  WEAR, emoteOk, MODES, TEAM_MODES, MATCH_MODES, ringR, BASES, BASE_R, SACK_SLOW, STAR, FORT_PREP_R, FORT_WALLS, GIANT, SNOW_BASES, groundH, liftAt, BOARD } from './shared.js';
 
 const PORT = process.env.PORT || 3000;
 const PROD = process.env.NODE_ENV === 'production';
