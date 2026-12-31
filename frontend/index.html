@@ -6,9 +6,7 @@
 <title>Çikolata Kasabası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
-<style>
-  :root { --glass: rgba(20, 24, 48, .55); --line: rgba(255,255,255,.14); --cream: #fff4e3; --choco: #4a2614; --red: #e63946; }
-  * { box-sizing: border-box; }
+<style>-box; }
   body { margin: 0; overflow: hidden; background: #0b1030; font-family: 'Fredoka', system-ui, sans-serif; color: #fff; user-select: none; }
   canvas { display: block; }
   .glass { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
@@ -276,42 +274,20 @@
 <canvas id="mini" class="hud glass" width="300" height="300"></canvas>
 <div id="feed" class="hud"></div>
 <div id="frozen"><h2>☃️ Dondun!</h2><p id="frozenBy"></p><div class="ring" id="ring"></div><div class="num" id="frozenNum"></div></div>
-<div id="pause" role="dialog" aria-labelledby="pauseT" aria-modal="true"><div class="card glass" role="dialog" aria-labelledby="pauseT">
+<div id="pause"><div class="card glass" role="dialog" aria-labelledby="pauseT">
   <h2 id="pauseT">⏸ Duraklatıldı</h2><small id="pauseRoom"></small>
-  <button class="btn" id="resume" aria-label="Oyuna devam et">▶ Devam et</button>
+  <button class="btn" id="resume">▶ Devam et</button>
   <h3>🔊 Ses</h3>
   <div id="vols"></div>
-  <button class="btn ghost" id="leaveRoom" aria-label="Odadan çık ve ana menüye dön">🚪 Odadan çık</button>
+  <button class="btn ghost" id="leaveRoom">🚪 Odadan çık</button>
 </div></div>
-
-<!-- Klavye yardımı popup (K tuşu ile göster/gizle) -->
-<div id="keyboardHelp" class="glass" style="display:none; position:fixed; right:20px; bottom:60px; padding:16px; max-width:300px; z-index:10;" role="complementary" aria-label="Klavye kısayolları">
-  <h3 style="margin:0 0 8px; font-size:16px;">⌨️ Klavye Kısayolları <small style="opacity:.7; font-size:12px;">(K ile gizle)</small></h3>
-  <ul style="margin:0; padding:0; list-style:none; font-size:13px; line-height:1.8;">
-    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Hareket</li>
-    <li><kbd>Space</kbd> Kartopu topla</li>
-    <li><kbd>Sol Tık</kbd> Kartopu at</li>
-    <li><kbd>Shift</kbd> Kar tabancası</li>
-    <li><kbd>E</kbd> Etkileşim (içecek, dilek)</li>
-    <li><kbd>Q</kbd> Siper yap</li>
-    <li><kbd>G</kbd> Kayak / Kartopu değiştir</li>
-    <li><kbd>Enter</kbd> Sohbet aç</li>
-    <li><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> Hızlı mesajlar</li>
-    <li><kbd>1</kbd>-<kbd>8</kbd> Emote</li>
-    <li><kbd>B</kbd> Dükkan</li>
-    <li><kbd>M</kbd> Ses ayarları</li>
-    <li><kbd>Tab</kbd> Skor tablosu</li>
-    <li><kbd>ESC</kbd> Menü / İptal</li>
-  </ul>
-</div>
-<div id="shop" class="modal" role="dialog" aria-labelledby="shopTitle" aria-modal="true">
-  <div class="card glass" role="document">
-    <h2 id="shopTitle">🍬 Şeker Dükkanı <button class="x" data-close aria-label="Dükkanı kapat">✕</button></h2>
-    <div style="opacity:.75" id="shopBalance">Kartopu isabeti +2 🍬 · dondurma +10 🍬 · Noel Baba hediyesi +15 🍬 · Bakiye: <b id="shopCandy" aria-live="polite">0</b> 🍬</div>
-    <div class="tabs" role="tablist" aria-label="Dükkan kategorileri"></div>
-    <div id="items" role="region" aria-live="polite" aria-label="Ürünler"></div>
-  </div>
-</div>
+<div id="shop" class="modal"><div class="card glass">
+  <h2>🍬 Şeker Dükkanı <button class="x" data-close>✕</button></h2>
+  <div style="opacity:.75">Kartopu isabeti +2 🍬 · dondurma +10 🍬 · Noel Baba hediyesi +15 🍬 · Bakiye: <b id="shopCandy">0</b> 🍬</div>
+  <div class="tabs"><button data-kind="hat" class="sel">🎩 Şapkalar</button><button data-kind="ball">❄️ Kartopları</button><button data-kind="scarf">🧣 Atkılar</button><button data-kind="glove">🧤 Eldivenler</button>
+    <button data-kind="cape">🦸 Pelerinler</button><button data-kind="trail">👣 Ayak İzleri</button><button data-kind="gun">🔫 Silah Görünümü</button><button data-kind="emote">💃 Hareketler</button></div>
+  <div id="items"></div>
+</div></div>
 <div id="wishBox" class="modal"><div class="card glass" style="width:min(480px,calc(100% - 32px))">
   <h2>🎄 Dilek Ağacı <button class="x" data-close>✕</button></h2>
   <div style="opacity:.75">Dileğin ağaca süs olarak asılır, herkes yanına gelince okuyabilir. Her oyuncunun bir dileği olur; yeniden yazarsan eskisinin yerini alır.</div>
@@ -323,26 +299,8 @@
   <div class="sub">Kartopu savaşı · üşüyen kardan adam olur ❄️</div>
   <div class="cred"><input id="name" maxlength="16" placeholder="Adını yaz…" autocomplete="off"><input id="pin" inputmode="numeric" type="password" placeholder="PIN" autocomplete="off"></div>
   <div class="note">İlk girişte 4 haneli PIN'in profilini korur. Puanların, şekerlerin ve eşyaların sezon boyunca saklanır.</div>
-  <div class="modes" role="group" aria-label="Oyun modu seçimi">
-    <button data-mode="ffa" class="sel" aria-label="Herkes Tek modu, 10 kişi herkes herkese" aria-pressed="true">
-      🎯 Herkes Tek<small>10 kişi, herkes herkese</small>
-    </button>
-    <button data-mode="team" aria-label="Takım modu, 5'e 5 kırmızı vs mavi" aria-pressed="false">
-      ⚔️ Takım<small>5'e 5 · kırmızı vs mavi</small>
-    </button>
-    <button data-mode="last" aria-label="Son Kalan modu, tek can daralan fırtına" aria-pressed="false">
-      ☃️ Son Kalan<small>tek can · daralan fırtına</small>
-    </button>
-    <button data-mode="sack" aria-label="Çuval Kapma modu, 5'e 5 rakip çuvalı kap" aria-pressed="false">
-      🎁 Çuval Kapma<small>5'e 5 · rakip çuvalı kap</small>
-    </button>
-    <button data-mode="fort" aria-label="Kale Savunması modu, 5'e 5 yıldızı erit veya koru" aria-pressed="false">
-      🏰 Kale Savunması<small>5'e 5 · yıldızı erit / koru</small>
-    </button>
-    <button data-mode="snow" aria-label="Kardan Adam modu, 5'e 5 dev kardan adamını dik rakibinkini yık" aria-pressed="false">
-      ⛄ Kardan Adam<small>5'e 5 · dev kardan adamını dik, rakibinkini yık</small>
-    </button>
-  </div>
+  <div class="modes"><button data-mode="ffa" class="sel">🎯 Herkes Tek<small>10 kişi, herkes herkese</small></button><button data-mode="team">⚔️ Takım<small>5'e 5 · kırmızı vs mavi</small></button>
+    <button data-mode="last">☃️ Son Kalan<small>tek can · daralan fırtına</small></button><button data-mode="sack">🎁 Çuval Kapma<small>5'e 5 · rakip çuvalı kap</small></button><button data-mode="fort">🏰 Kale Savunması<small>5'e 5 · yıldızı erit / koru</small></button><button data-mode="snow">⛄ Kardan Adam<small>5'e 5 · dev kardan adamını dik, rakibinkini yık</small></button></div>
   <div id="colors"></div>
   <input id="room" maxlength="8" placeholder="Oda kodu (opsiyonel · arkadaşınla aynı oda)" autocomplete="off">
   <div id="err"></div>
@@ -366,10 +324,7 @@
 <div id="season" class="card glass"><h2>🏆 Sezon Sıralaması</h2><div class="sub2" id="seasonName"></div><ol id="seasonList"><li><span>Yükleniyor…</span></li></ol></div>
 </div></div>
 
-// ===== ERİŞİLEBİLİRLİK FONKSİYONLARI =====
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => document.querySelectorAll(sel);
-
+<script type="module">
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -381,7 +336,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { WORLD_R, COLORS, SEASON, LANDMARKS, STANDS, TABLES, HOUSES, AVENUES, SHOP, BUILD, WALL, BUILD_DIST, POWERS, TRI_SPREAD, blocked, nearAvenue, inBuild, sleighPos, CHAT_MAX, CHAT_CD, EMOTE_CD, QUICK, EMOTES, DAY_PARTS, dayPhase, isNight, clockText,
   WEAR, emoteOk, MODES, TEAM_MODES, MATCH_MODES, ringR, BASES, BASE_R, SACK_SLOW, STAR, FORT_PREP_R, LAKE, RING_ROAD, GIANT, giantParts, SNOW_BASES, MOUNTAINS, groundH, LIFTS, LIFT_H, liftAt, BOARD } from './shared.js';
 
-// $ ve $$ yukarıda tanımlandı (erişilebilirlik fonksiyonları ile birlikte)
+const $ = (s) => document.querySelector(s);
 const V3 = THREE.Vector3, V2 = THREE.Vector2;
 
 // ================= renderer =================
@@ -2220,28 +2175,14 @@ connect();
 
 // ================= menu & input =================
 COLORS.forEach((c, i) => {
-  const b = document.createElement('button'); 
-  b.style.background = hex(c); 
-  if (!i) b.className = 'sel';
-  b.setAttribute('role', 'radio');
-  b.setAttribute('aria-checked', !i ? 'true' : 'false');
-  b.setAttribute('aria-label', `Renk ${i + 1}: ${['Kırmızı', 'Yeşil', 'Turuncu', 'Mor', 'Mavi', 'Koyu Yeşil', 'Pembe', 'Sarı'][i]}`);
-  b.onclick = () => { 
-    myColorIdx = i; 
-    document.querySelectorAll('#colors button').forEach((x) => {
-      x.classList.toggle('sel', x === b);
-      x.setAttribute('aria-checked', x === b ? 'true' : 'false');
-    });
-  };
+  const b = document.createElement('button'); b.style.background = hex(c); if (!i) b.className = 'sel';
+  b.onclick = () => { myColorIdx = i; document.querySelectorAll('#colors button').forEach((x) => x.classList.toggle('sel', x === b)); };
   $('#colors').append(b);
 });
 document.querySelectorAll('.modes button').forEach((b) => (b.onclick = () => {
   mode = b.dataset.mode;
-  document.querySelectorAll('.modes button').forEach((x) => {
-    x.classList.toggle('sel', x === b);
-    x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-  });
-  $('#colors').style.visibility = TEAM_MODES.includes(mode) ? 'hidden' : 'visible';
+  document.querySelectorAll('.modes button').forEach((x) => x.classList.toggle('sel', x === b));
+  $('#colors').style.visibility = TEAM_MODES.includes(mode) ? 'hidden' : 'visible'; // team colors are fixed
 }));
 for (let i = 0; i < 6; i++) $('#slots').append(document.createElement('span'));
 const stored = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
@@ -2357,16 +2298,6 @@ const nearTree = () => Math.hypot(me.x, me.z) < 13;
 const typing = (e) => e.target instanceof HTMLInputElement && e.target.type !== 'range'; // volume sliders keep game keys (Esc)
 addEventListener('keydown', (e) => {
   if (typing(e)) return;
-  
-  // Klavye yardımı (K tuşu)
-  if (e.key === 'k' || e.key === 'K') {
-    const help = $('#keyboardHelp');
-    if (help) {
-      const isVisible = help.style.display !== 'none';
-      help.style.display = isVisible ? 'none' : 'block';
-    }
-    return;
-  }
   if (paused()) { if (e.code === 'Escape' && !e.repeat) resume(); return; }
   if (e.code === 'Escape' && playing && !modal && noLock) { pauseOpen = true; syncPause(); return; }
   if (modal) { if (e.code === 'Escape' || (e.code === 'KeyB' && modal === 'shop')) closeModal(); return; }
