@@ -6,7 +6,9 @@
 <title>Çikolata Kasabası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
-<style>-box; }
+<style>
+  :root { --glass: rgba(20, 24, 48, .55); --line: rgba(255,255,255,.14); --cream: #fff4e3; --choco: #4a2614; --red: #e63946; }
+  * { box-sizing: border-box; }
   body { margin: 0; overflow: hidden; background: #0b1030; font-family: 'Fredoka', system-ui, sans-serif; color: #fff; user-select: none; }
   canvas { display: block; }
   .glass { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
@@ -1979,27 +1981,11 @@ const net = (m) => { if (ws?.readyState !== 1) return false; ws.send(JSON.string
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const hex = (c) => '#' + c.toString(16).padStart(6, '0');
 
-// ============= BACKEND WEBSOCKET URL =============
-// Vercel'e deploy etmeden önce bu kısmı değiştirin!
-// 
-// Development (local backend):
-// const WS_URL = 'ws://localhost:3000';
-//
-// Production (VPS IP - SSL olmadan):
-// const WS_URL = 'ws://YOUR_VPS_IP:3000';
-//
-// Production (Domain + SSL):
-// const WS_URL = 'wss://backend.yourdomain.com';
-//
-// Production (Render.com Backend):
-const WS_URL = 'wss://christmas-game-43mv.onrender.com';
-//
-// Auto-detect (aynı host'ta çalışıyorsa):
-// const WS_URL = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`;
-// =================================================
+// Backend API URL
+const BACKEND_URL = 'https://christmas-game-43mv.onrender.com';
 
 function connect() {
-  ws = new WebSocket(WS_URL);
+  ws = new WebSocket(BACKEND_URL.replace('https', 'wss'));
   ws.onopen = () => { retries = 0; if (joinMsg) net({ ...joinMsg, room: room?.code || joinMsg.room }); };
   ws.onmessage = (e) => onMsg(JSON.parse(e.data));
   ws.onclose = () => {
@@ -2234,8 +2220,6 @@ document.addEventListener('pointerlockerror', () => { noLock = true; renderer.do
 async function loadSeason() {
   $('#seasonName').textContent = SEASON + ' · en çok dondurma';
   try {
-    // Backend'den leaderboard çek (Render.com)
-    const BACKEND_URL = 'https://christmas-game-43mv.onrender.com';
     const top = await (await fetch(`${BACKEND_URL}/api/leaderboard`)).json();
     $('#seasonList').innerHTML = top.length ? top.map((p) => `<li><span>${esc(p.name)}</span><b>${p.kills} ❄️</b><small>${p.hits} 🎯</small></li>`).join('')
       : '<li><span>Henüz kimse yok, ilk sen ol!</span></li>';
