@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { readFile, mkdir } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
@@ -65,22 +65,51 @@ const wearOf = (p) => WEAR.slice(2).map((k) => p.prof[k]); // what others see: s
 const clean = (s, max) => String(s ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, max);
 
 // ================= http =================
-const FILES = { '/': 'index.html', '/index.html': 'index.html', '/shared.js': 'shared.js' };
-const cache = new Map();
+// Backend sadece API ve WebSocket sunuyor
+// Frontend Vercel'de deploy edilecek
 const server = http.createServer(async (req, res) => {
   const url = req.url.split('?')[0];
-  const head = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' };
-  if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }).end('ok'); return; }
+  const head = { 
+    'x-content-type-options': 'nosniff', 
+    'referrer-policy': 'no-referrer',
+    'access-control-allow-origin': '*',
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-headers': 'Content-Type'
+  };
+  
+  // Health check endpoint
+  if (url === '/health') { 
+    res.writeHead(200, { 'content-type': 'text/plain' }).end('ok'); 
+    return; 
+  }
+  
+  // Leaderboard API
   if (url === '/api/leaderboard') {
-    res.writeHead(200, { ...head, 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(q.top.all()));
+    res.writeHead(200, { ...head, 'content-type': 'application/json', 'cache-control': 'no-store' })
+      .end(JSON.stringify(q.top.all()));
     return;
   }
-  const file = FILES[url];
-  if (!file) { res.writeHead(404).end(); return; }
-  const body = (PROD && cache.get(file)) || await readFile(new URL('./public/' + file, import.meta.url));
-  if (PROD) cache.set(file, body);
-  res.writeHead(200, { ...head, 'content-type': file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8' });
-  res.end(body);
+  
+  // Root endpoint - info
+  if (url === '/' || url === '/index.html') {
+    res.writeHead(200, { 'content-type': 'application/json' })
+      .end(JSON.stringify({
+        name: 'Çikolata Kasabası Backend',
+        version: '1.0.0',
+        status: 'running',
+        websocket: 'wss://' + req.headers.host,
+        endpoints: {
+          health: '/health',
+          leaderboard: '/api/leaderboard',
+          websocket: 'ws://' + req.headers.host
+        }
+      }));
+    return;
+  }
+  
+  // 404 for everything else
+  res.writeHead(404, { 'content-type': 'application/json' })
+    .end(JSON.stringify({ error: 'Not Found', message: 'Backend API only. Frontend is on Vercel.' }));
 });
 
 // ================= rooms =================
