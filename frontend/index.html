@@ -85,12 +85,10 @@
   #pause h3 { margin: 18px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; text-align: left; }
   #pause .btn { display: block; width: 100%; margin-top: 10px; padding: 11px; font: 600 17px 'Fredoka'; border-radius: 12px; border: 0; cursor: pointer; color: #fff; background: linear-gradient(180deg, #ff5a67, #c81d2e); }
   #pause .btn.ghost { background: rgba(255,255,255,.1); }
-  #pause .btn:focus-visible, #pause input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   #menu .card { margin: auto 0; padding: 30px 34px; width: min(460px, calc(100% - 32px)); text-align: center; background: rgba(42, 22, 12, .78); border: 1px solid rgba(255,230,200,.25); }
   #menu h1 { margin: 0; font-size: 44px; line-height: 1.05; background: linear-gradient(180deg, #fff6e6, #e9b98a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 #2a140a); }
   #menu .sub { opacity: .8; margin: 8px 0 20px; }
   #menu input { font: 500 18px 'Fredoka'; padding: 12px 14px; border-radius: 12px; border: 2px solid transparent; width: 100%; background: var(--cream); color: var(--choco); outline: none; }
-  #menu input:focus { border-color: #f0a46b; }
   #colors { display: flex; gap: 10px; justify-content: center; margin: 16px 0 20px; }
   #colors button { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: transform .15s; }
   #colors button.sel { border-color: #fff; transform: scale(1.15); }
@@ -276,8 +274,8 @@
 <canvas id="mini" class="hud glass" width="300" height="300"></canvas>
 <div id="feed" class="hud"></div>
 <div id="frozen"><h2>☃️ Dondun!</h2><p id="frozenBy"></p><div class="ring" id="ring"></div><div class="num" id="frozenNum"></div></div>
-<div id="pause"><div class="card glass" role="dialog" aria-labelledby="pauseT">
-  <h2 id="pauseT">⏸ Duraklatıldı</h2><small id="pauseRoom"></small>
+<div id="pause"><div class="card glass">
+  <h2>⏸ Duraklatıldı</h2><small id="pauseRoom"></small>
   <button class="btn" id="resume">▶ Devam et</button>
   <h3>🔊 Ses</h3>
   <div id="vols"></div>
@@ -2201,7 +2199,7 @@ function resume() { pauseOpen = false; lockPointer(); syncPause(); }
 $('#resume').onclick = resume;
 $('#pause').onclick = (e) => { if (e.target.id === 'pause') resume(); }; // click outside the card
 function renderVols() {
-  $('#vols').innerHTML = VOLS.map(([k, n]) => `<label class="row"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${vol[k]}" aria-label="${n} ses"><b>${k === 'main' && muted ? '🔇' : vol[k] + '%'}</b></label>`).join('');
+  $('#vols').innerHTML = VOLS.map(([k, n]) => `<label class="row"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${vol[k]}"><b>${k === 'main' && muted ? '🔇' : vol[k] + '%'}</b></label>`).join('');
 }
 $('#vols').oninput = (e) => {
   const k = e.target.dataset.vol; if (!k) return;
